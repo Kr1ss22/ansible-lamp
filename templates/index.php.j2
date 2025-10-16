@@ -1,0 +1,17 @@
+<?php
+echo "<h1>LAMP Stack Test</h1>";
+echo "<p>Server: {{ ansible_hostname }}</p>";
+echo "<p>PHP Version: " . phpversion() . "</p>";
+
+$host = "localhost";
+$user = "{{ mysql_user }}";
+$pass = "{{ mysql_password }}";
+$db = "{{ mysql_database }}";
+
+try {
+    $conn = new PDO("mysql:host=$host;dbname=$db", $user, $pass);
+    echo "<p style='color:green'>MySQL connection: OK</p>";
+} catch(PDOException $e) {
+    echo "<p style='color:red'>MySQL connection: FAILED</p>";
+}
+?>

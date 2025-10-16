@@ -1,0 +1,35 @@
+- name: System preparation
+  hosts: lamp_servers
+  become: yes
+  tasks:
+    - name: Update packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+        cache_valid_time: 3600
+
+    - name: Install common tools
+      apt:
+        name:
+          - curl
+          - vim
+          - ufw
+        state: present
+
+    - name: Set timezone to Europe/Tallinn
+      timezone:
+        name: Europe/Tallinn
+
+    - name: Allow firewall ports
+      ufw:
+        rule: allow
+        port: "{{ item }}"
+      loop:
+        - 22
+        - 80
+        - 443
+
+    - name: Enable UFW
+      ufw:
+        state: enabled
+        policy: allow

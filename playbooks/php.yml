@@ -1,0 +1,31 @@
+- name: PHP installation
+  hosts: lamp_servers
+  become: yes
+  tasks:
+    - name: Install PHP and extensions
+      apt:
+        name:
+          - php
+          - libapache2-mod-php
+          - php-mysql
+          - php-curl
+          - php-gd
+          - php-mbstring
+          - php-xml
+          - php-zip
+        state: present
+
+    - name: Deploy PHP test page
+      template:
+        src: ../templates/index.php.j2
+        dest: "{{ document_root }}/index.php"
+        owner: www-data
+        group: www-data
+        mode: '0644'
+      notify: restart apache
+
+  handlers:
+    - name: restart apache
+      service:
+        name: apache2
+        state: restarted
